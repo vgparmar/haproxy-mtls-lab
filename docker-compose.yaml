@@ -1,0 +1,42 @@
+
+services:
+  backend:
+    container_name: backend
+    image: https-backend-lab:latest
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    ports:
+      - "8443:8443"
+    volumes:
+      - ./certs/backend/backend.crt:/etc/nginx/certs/backend.crt:ro
+      - ./certs/backend/backend.key:/etc/nginx/certs/backend.key:ro- 
+      - ./certs/ca/ca.crt:/etc/nginx/certs/ca.crt:ro
+      - ./backend/default.conf:/etc/nginx/conf.d/default.conf:ro
+    networks:
+      - haproxy-net
+    restart: unless-stopped
+
+  haproxy:
+    container_name: haproxy
+    image: haproxy-lab:latest
+    build:
+      context: ./haproxy
+      dockerfile: Dockerfile
+    ports:
+      - "9443:443"
+    volumes:
+      - ./haproxy/haproxy.cfg:/usr/local/etc/haproxy/haproxy.cfg:ro
+      - ./certs/haproxy/frontend.pem:/usr/local/etc/haproxy/certs/frontend.pem:ro
+      - ./certs/ca/ca.crt:/usr/local/etc/haproxy/certs/ca.crt:ro
+      - ./certs/haproxy/haproxy-client.pem:/usr/local/etc/haproxy/certs/haproxy-client.pem:ro
+    networks:
+      - haproxy-net
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+networks:
+  haproxy-net:
+    name: haproxy-net
+    driver: bridge

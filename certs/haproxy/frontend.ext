@@ -1,4 +1,4 @@
 basicConstraints=critical,CA:FALSE
 keyUsage=critical,digitalSignature,keyEncipherment
 extendedKeyUsage=serverAuth
-subjectAltName=DNS:localhost,IP:127.0.0.1
+subjectAltName=DNS:automatic-space-spoon-54rvgwjx6wp2667-9443.app.github.dev

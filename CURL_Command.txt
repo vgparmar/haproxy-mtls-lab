@@ -1,0 +1,6 @@
+# client to haproxy mtls
+curl --cacert certs/ca/ca.crt \
+  --cert certs/client/client.crt \
+  --key certs/client/client.key \
+  --resolve automatic-space-spoon-54rvgwjx6wp2667-9443.app.github.dev:9443:127.0.0.1 \
+  https://automatic-space-spoon-54rvgwjx6wp2667-9443.app.github.dev:9443/
