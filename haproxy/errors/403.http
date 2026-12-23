@@ -1,0 +1,17 @@
+HTTP/1.1 403 Forbidden
+Cache-Control: no-cache
+Connection: close
+Content-Type: text/html; charset=utf-8
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Access Denied</title>
+</head>
+<body>
+    <h1>403 - Access Denied</h1>
+    <p>You don't have permission to access this application.</p>
+    <p>Please contact your administrator if you believe you should have access.</p>
+</body>
+</html>

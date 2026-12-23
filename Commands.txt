@@ -1,0 +1,17 @@
+# Check haproxy configuration (.cfg) file is valid
+docker compose run --rm --no-deps haproxy \
+  haproxy -c -f /usr/local/etc/haproxy/haproxy.cfg
+  
+# client to haproxy mtls
+curl -i --cacert certs/ca/ca.crt \
+  --cert certs/client/client.crt \
+  --key certs/client/client.key \
+  --resolve automatic-space-spoon-54rvgwjx6wp2667-9443.app.github.dev:9443:127.0.0.1 \
+  https://automatic-space-spoon-54rvgwjx6wp2667-9443.app.github.dev:9443/
+
+# inspect response headers
+ curl -i --cacert certs/ca/ca.crt \
+  --cert certs/client/test-client.crt \
+  --key certs/client/test-client.key \
+  --resolve automatic-space-spoon-54rvgwjx6wp2667-9443.app.github.dev:9443:127.0.0.1 \
+  https://automatic-space-spoon-54rvgwjx6wp2667-9443.app.github.dev:9443/
