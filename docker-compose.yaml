@@ -28,7 +28,7 @@ services:
     volumes:
       - ./haproxy/haproxy.cfg:/usr/local/etc/haproxy/haproxy.cfg:ro
       - ./certs/haproxy/frontend.pem:/usr/local/etc/haproxy/certs/frontend.pem:ro
-      - ./certs/ca/ca.crt:/usr/local/etc/haproxy/certs/ca.crt:ro
+      - ./certs/haproxy/multi-ca.pem:/usr/local/etc/haproxy/certs/multi-ca.pem:ro
       - ./certs/haproxy/haproxy-client.pem:/usr/local/etc/haproxy/certs/haproxy-client.pem:ro
       - ./haproxy/acl:/usr/local/etc/haproxy/acl:ro
       - ./haproxy/errors:/usr/local/etc/haproxy/errors:ro

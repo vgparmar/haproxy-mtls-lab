@@ -9,6 +9,14 @@ curl -i --cacert certs/ca/ca.crt \
   --resolve automatic-space-spoon-54rvgwjx6wp2667-9443.app.github.dev:9443:127.0.0.1 \
   https://automatic-space-spoon-54rvgwjx6wp2667-9443.app.github.dev:9443/
 
+
+# CA2 client to haproxy mtls
+curl -i --cacert certs/ca/ca.crt \
+  --cert certs/client/ca2-client.crt \
+  --key certs/client/ca2-client.key \
+  --resolve automatic-space-spoon-54rvgwjx6wp2667-9443.app.github.dev:9443:127.0.0.1 \
+  https://automatic-space-spoon-54rvgwjx6wp2667-9443.app.github.dev:9443/
+
 # inspect response headers
  curl -i --cacert certs/ca/ca.crt \
   --cert certs/client/test-client.crt \
